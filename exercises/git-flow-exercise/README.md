@@ -53,8 +53,6 @@ Använd **Git Bash** när ni arbetar lokalt.
 | `git add <filnamn>` | Stagear en specifik fil. |
 | `git add .` | Stagear samtliga förändringar i aktuell mapp och dess undermappar. |
 | `git commit -m "Beskrivning"` | Skapar en commit med de stageade förändringarna. |
-| `git diff` | Visar förändringar som ännu inte har stageats. |
-| `git diff --staged` | Visar förändringar som har stageats inför nästa commit. |
 
 ### Kommunikation med GitHub
 
@@ -63,8 +61,6 @@ Använd **Git Bash** när ni arbetar lokalt.
 | `git fetch origin` | Hämtar information och förändringar från GitHub utan att merga dem till din aktiva branch. |
 | `git pull origin <branch>` | Hämtar och integrerar förändringar från angiven branch till din aktiva branch. |
 | `git push origin <branch>` | Pushar lokala commits från angiven branch till GitHub. |
-| `git push -u origin <branch>` | Pushar en branch och kopplar den till motsvarande branch på GitHub. |
-| `git push origin --delete <branch>` | Raderar en branch på GitHub. |
 
 </details>
 
