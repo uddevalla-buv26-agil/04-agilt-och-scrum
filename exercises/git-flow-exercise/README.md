@@ -94,6 +94,13 @@ git pull origin dev
 git checkout -b feature/namn-html
 ```
 
+eller
+
+```bash
+git branch feature/namn-html
+git checkout feature/namn-html
+```
+
 3. Skapa din HTML-fil enligt instruktionerna ovan.
 4. Stagea och committa dina förändringar.
 
@@ -154,6 +161,13 @@ git pull origin dev
 
 ```bash
 git checkout -b feature/namn-heading
+```
+
+eller
+
+```bash
+git branch feature/namn-heading
+git checkout feature/namn-heading
 ```
 
 3. Lägg till ditt `h1`-element i den gemensamt utvalda HTML-filen.
