@@ -21,6 +21,55 @@ Använd **Git Bash** när ni arbetar lokalt.
 
 ---
 
+## Lathund – Git-kommandon
+
+<details>
+<summary><strong>Visa lathund för Git-kommandon</strong></summary>
+
+### Repository
+
+| Kommando | Beskrivning |
+| --- | --- |
+| `git clone <repo-url>` | Klonar ett repository från GitHub till din dator. |
+| `git status` | Visar aktuell branch och status för dina förändringar. |
+| `git log --oneline` | Visar projektets commit-historik i ett förenklat format. |
+
+### Brancher
+
+| Kommando | Beskrivning |
+| --- | --- |
+| `git branch` | Visar alla lokala brancher och markerar den aktiva. |
+| `git branch -a` | Visar både lokala brancher och kända brancher på GitHub. |
+| `git branch <branch>` | Skapar en ny lokal branch. |
+| `git checkout <branch>` | Växlar till en befintlig branch. |
+| `git checkout -b <branch>` | Skapar en ny branch och växlar direkt till den. |
+| `git branch -d <branch>` | Raderar en lokal branch om Git bedömer att den är mergad. |
+| `git branch -D <branch>` | Tvingar fram radering av en lokal branch. Använd med försiktighet. |
+
+### Stage och commit
+
+| Kommando | Beskrivning |
+| --- | --- |
+| `git add <filnamn>` | Stagear en specifik fil. |
+| `git add .` | Stagear samtliga förändringar i aktuell mapp och dess undermappar. |
+| `git commit -m "Beskrivning"` | Skapar en commit med de stageade förändringarna. |
+| `git diff` | Visar förändringar som ännu inte har stageats. |
+| `git diff --staged` | Visar förändringar som har stageats inför nästa commit. |
+
+### Kommunikation med GitHub
+
+| Kommando | Beskrivning |
+| --- | --- |
+| `git fetch origin` | Hämtar information och förändringar från GitHub utan att merga dem till din aktiva branch. |
+| `git pull origin <branch>` | Hämtar och integrerar förändringar från angiven branch till din aktiva branch. |
+| `git push origin <branch>` | Pushar lokala commits från angiven branch till GitHub. |
+| `git push -u origin <branch>` | Pushar en branch och kopplar den till motsvarande branch på GitHub. |
+| `git push origin --delete <branch>` | Raderar en branch på GitHub. |
+
+</details>
+
+---
+
 ## Förberedelser
 
 ### Steg 1 – Skapa ett repository
