@@ -13,11 +13,11 @@ Efter genomförd workshop ska ni ha tränat på att:
 - Stagea, committa, pusha och pulla förändringar.
 - Skapa, granska och merga pull requests.
 - Identifiera och lösa merge-konflikter.
-- Samarbeta i samma fil utan att orsaka merge-konflikter.
+- Samarbeta i samma projekt och filer.
 
 Fokus ligger på Git och samarbete, inte på webbplatsens utseende. Ni behöver därför inte använda någon CSS i denna övning.
 
-Använd **Git Bash** när ni arbetar lokalt.
+Använd **Git Bash** när ni arbetar lokalt. Moment markerade **På GitHub** utförs manuellt i webbläsaren. Övriga Git-kommandon körs lokalt i terminalen.
 
 ---
 
@@ -41,8 +41,7 @@ Använd **Git Bash** när ni arbetar lokalt.
 | `git branch` | Visar alla lokala brancher och markerar den aktiva. |
 | `git branch -a` | Visar både lokala brancher och kända brancher på GitHub. |
 | `git branch <branch>` | Skapar en ny lokal branch. |
-| `git checkout <branch>` | Växlar till en befintlig branch. |
-| `git checkout -b <branch>` | Skapar en ny branch och växlar direkt till den. |
+| `git switch <branch>` | Växlar till en befintlig branch. |
 | `git branch -d <branch>` | Raderar en lokal branch om Git bedömer att den är mergad. |
 | `git branch -D <branch>` | Tvingar fram radering av en lokal branch. Använd med försiktighet. |
 
@@ -52,15 +51,24 @@ Använd **Git Bash** när ni arbetar lokalt.
 | --- | --- |
 | `git add <filnamn>` | Stagear en specifik fil. |
 | `git add .` | Stagear samtliga förändringar i aktuell mapp och dess undermappar. |
+| `git add --all` | Stagear samtliga förändringar i hela repot. |
 | `git commit -m "Beskrivning"` | Skapar en commit med de stageade förändringarna. |
 
 ### Kommunikation med GitHub
 
 | Kommando | Beskrivning |
 | --- | --- |
-| `git fetch origin` | Hämtar information och förändringar från GitHub utan att merga dem till din aktiva branch. |
-| `git pull origin <branch>` | Hämtar och integrerar förändringar från angiven branch till din aktiva branch. |
-| `git push origin <branch>` | Pushar lokala commits från angiven branch till GitHub. |
+| `git fetch` | Hämtar information och förändringar från GitHub utan att merga dem till din aktiva branch. |
+| `git pull` | Hämtar och integrerar förändringar från din aktiva branchs upstream. |
+| `git push` | Pushar lokala commits till GitHub (normalt till branchens upstream med samma namn). |
+| `git push -u origin <branch>` | Pushar en branch första gången och konfigurerar dess upstream. |
+| `git branch -vv` | Visar lokala brancher och deras upstream. |
+
+### Upstream
+
+En upstream är kopplingen mellan en lokal branch och den branch på GitHub som den följer. Första gången ni pushar en ny lokal branch använder ni `git push -u origin <branch>`. Därefter räcker det normalt med `git push` och `git pull`.
+
+Ersätt platshållare som `<branch>` och `<repo-url>` med faktiska värden utan vinkelparenteser.
 
 </details>
 
@@ -70,40 +78,96 @@ Använd **Git Bash** när ni arbetar lokalt.
 
 ### Steg 1 – Skapa ett repository
 
+**På GitHub:**
+
 1. Välj ut en person i gruppen som skapar ett nytt repository på GitHub med namnet `git-flow-workshop`.
-2. Se till att repot initieras med en README-fil.
+2. Se till att repot initieras med en README-fil och att standardbranchen heter `main`.
 3. Bjud in övriga gruppmedlemmar som collaborators.
-4. Samtliga gruppmedlemmar accepterar sina inbjudningar och klonar repot till sina respektive datorer.
+4. Övriga gruppmedlemmar accepterar sina inbjudningar.
+
+**Lokalt:**
+
+Samtliga gruppmedlemmar klonar repot till sina respektive datorer.
 
 ```bash
 git clone <repo-url>
 ```
 
-Öppna därefter projektet i VS Code.
+Öppna därefter projektmappen i VS Code och kontrollera att terminalen befinner sig i projektmappen.
 
 ### Steg 2 – Skapa en dev-branch
+
+**Lokalt:**
 
 En person i gruppen skapar en ny branch med namnet `dev` och pushar upp den till GitHub.
 
 ```bash
-git checkout -b dev
-git push origin dev
+git branch dev
+git switch dev
+git push -u origin dev
 ```
 
-Övriga gruppmedlemmar hämtar den nya branchen och växlar över till den.
+Flaggan `-u` konfigurerar upstream. Övriga gruppmedlemmar hämtar därefter den nya branchen och växlar över till den.
 
 ```bash
-git fetch origin
-git checkout dev
+git fetch
+git switch dev
 ```
+
+När `dev` inte redan finns lokalt skapar `git switch dev` normalt en lokal branch som automatiskt följer `origin/dev`.
 
 Kontrollera att samtliga gruppmedlemmar befinner sig på `dev` innan ni går vidare.
 
 ```bash
-git branch
+git branch -vv
 ```
 
+Kontrollera att `dev` är markerad med `*` och följer `origin/dev`.
+
 Under resten av workshopen kommer ni att utgå från `dev` när ni skapar era feature-brancher. Ni ska inte göra några förändringar direkt på `main` eller `dev`.
+
+---
+
+### Steg 3 – Pull requests
+
+En pull request är en förfrågan om att slå ihop förändringar från en branch med en annan. Använd följande instruktioner i samtliga etapper.
+
+<details>
+<summary><strong>Visa instruktioner för pull requests</strong></summary>
+
+#### Skapa en pull request – På GitHub
+
+1. Öppna ert repository i webbläsaren och välj **Pull requests**.
+2. Klicka på **New pull request**.
+3. Välj `dev` som **base** (branchen som ska ta emot ändringarna).
+4. Välj din feature-branch som **compare** (branchen som innehåller ändringarna).
+5. Kontrollera ändringarna och klicka på **Create pull request**.
+6. Ange en beskrivande titel och klicka på **Create pull request** igen.
+
+#### Granska en pull request – På GitHub
+
+En annan gruppmedlem öppnar pull requesten, väljer **Files changed**, granskar ändringarna och klickar på **Review changes**. Välj **Approve** om allt ser korrekt ut och klicka på **Submit review**.
+
+#### Merga en pull request – På GitHub
+
+1. Gå till fliken **Conversation** efter godkänd granskning.
+2. Använd merge-metoden **Create a merge commit**.
+3. Klicka på **Merge pull request** och därefter **Confirm merge**.
+4. Klicka på **Delete branch** om det är en färdig feature-branch. Radera inte `dev` eller `main`.
+
+#### Radera en färdig feature-branch – Lokalt
+
+När din feature-branch har mergats och gruppen är klar med etappen:
+
+```bash
+git switch dev
+git pull
+git branch -d <branch>
+```
+
+Ersätt `<branch>` med namnet på din färdiga feature-branch. Om Git inte tillåter radering, kontrollera att ändringarna verkligen har mergats innan du går vidare.
+
+</details>
 
 ---
 
@@ -122,28 +186,24 @@ HTML-filen ska innehålla:
 - Ett `main`-element.
 - Ett `footer`-element.
 
-Samtliga tre semantiska element ska lämnas tomma. Se till att elementens start- och sluttaggar ligger på separata rader och att det finns en tom rad mellan respektive element.
+Samtliga tre semantiska element ska lämnas tomma. Lägg dem inuti `body`. Se till att elementens start- och sluttaggar ligger på separata rader och att det finns en tom rad mellan respektive element.
 
 ### Arbetsgång
+
+**Lokalt:**
 
 1. Kontrollera att ni befinner er på `dev` och har den senaste versionen av projektet.
 
 ```bash
-git checkout dev
-git pull origin dev
+git switch dev
+git pull
 ```
 
 2. Skapa en egen feature-branch. Byt ut `namn` mot ditt eget förnamn.
 
 ```bash
-git checkout -b feature/namn-html
-```
-
-eller
-
-```bash
 git branch feature/namn-html
-git checkout feature/namn-html
+git switch feature/namn-html
 ```
 
 3. Skapa din HTML-fil enligt instruktionerna ovan.
@@ -157,19 +217,25 @@ git commit -m "Skapar HTML-fil"
 5. Pusha din feature-branch till GitHub.
 
 ```bash
-git push origin feature/namn-html
+git push -u origin feature/namn-html
 ```
 
-6. Skapa en pull request på GitHub från din feature-branch till `dev`.
+**På GitHub:**
+
+6. Skapa en pull request från din feature-branch till `dev`.
 7. Låt en gruppmedlem granska och godkänna din pull request.
 8. Merga din pull request till `dev`.
+
+**Lokalt:**
 
 När samtliga gruppmedlemmars pull requests har mergats ska alla växla tillbaka till `dev` och hämta den senaste versionen av projektet.
 
 ```bash
-git checkout dev
-git pull origin dev
+git switch dev
+git pull
 ```
+
+Radera därefter din färdiga feature-branch lokalt enligt instruktionerna i steg 3.
 
 ### Förväntat resultat
 
@@ -195,24 +261,20 @@ Ni ska alla välja olika texter till huvudrubriken, men placera elementet på ex
 
 ### Arbetsgång
 
+**Lokalt:**
+
 1. Kontrollera att ni befinner er på `dev` och har den senaste versionen av projektet.
 
 ```bash
-git checkout dev
-git pull origin dev
+git switch dev
+git pull
 ```
 
-2. Skapa en ny feature-branch.
-
-```bash
-git checkout -b feature/namn-heading
-```
-
-eller
+2. Skapa en ny feature-branch. Byt ut `namn` mot ditt eget förnamn.
 
 ```bash
 git branch feature/namn-heading
-git checkout feature/namn-heading
+git switch feature/namn-heading
 ```
 
 3. Lägg till ditt `h1`-element i den gemensamt utvalda HTML-filen.
@@ -221,8 +283,10 @@ git checkout feature/namn-heading
 ```bash
 git add .
 git commit -m "Lägger till huvudrubrik"
-git push origin feature/namn-heading
+git push -u origin feature/namn-heading
 ```
+
+**På GitHub:**
 
 5. Skapa en pull request till `dev`.
 
@@ -236,6 +300,8 @@ Ni har nu orsakat en merge-konflikt!
 
 ### Lös merge-konflikterna
 
+**På GitHub:**
+
 1. Öppna en pull request som innehåller en merge-konflikt.
 2. Klicka på **Resolve conflicts** på GitHub.
 3. Undersök vilka förändringar som orsakat konflikten.
@@ -246,12 +312,16 @@ Ni har nu orsakat en merge-konflikt!
 8. Granska och merga pull requesten.
 9. Upprepa processen för eventuella återstående konflikter.
 
+**Lokalt:**
+
 När samtliga pull requests har mergats ska alla återigen uppdatera sin lokala `dev`.
 
 ```bash
-git checkout dev
-git pull origin dev
+git switch dev
+git pull
 ```
+
+Radera därefter din färdiga feature-branch lokalt enligt instruktionerna i steg 3.
 
 ### Förväntat resultat
 
@@ -288,11 +358,13 @@ Fortsätt arbeta i samma HTML-fil som i föregående etapp. Fördela följande u
 
 ### Arbetsgång
 
+**Lokalt:**
+
 1. Kontrollera att ni befinner er på `dev` och har den senaste versionen av projektet.
 
 ```bash
-git checkout dev
-git pull origin dev
+git switch dev
+git pull
 ```
 
 2. Skapa varsin ny feature-branch med ett namn som beskriver ert respektive ansvarsområde.
@@ -303,8 +375,24 @@ Exempel på branchnamn:
 - `feature/main`
 - `feature/footer`
 
+Exempel för personen som ansvarar för header:
+
+```bash
+git branch feature/header
+git switch feature/header
+```
+
 3. Genomför din tilldelade uppgift.
-4. Stagea, committa och pusha dina förändringar.
+4. Stagea, committa och pusha dina förändringar. Anpassa commit-meddelandet och branchnamnet efter din uppgift.
+
+```bash
+git add .
+git commit -m "Lägger till innehåll i header"
+git push -u origin feature/header
+```
+
+**På GitHub:**
+
 5. Skapa en pull request till `dev`.
 
 **Viktigt! Ni får endast göra förändringar inuti det element som ni har tilldelats. Undvik även att formatera om hela HTML-filen.**
@@ -313,7 +401,16 @@ Precis som i föregående etapp får ingen merga sin pull request förrän samtl
 
 När alla är färdiga ska ni turas om att granska och merga era pull requests.
 
+**Lokalt:**
+
 Uppdatera därefter era lokala `dev`-brancher.
+
+```bash
+git switch dev
+git pull
+```
+
+Radera därefter din färdiga feature-branch lokalt enligt instruktionerna i steg 3.
 
 ### Förväntat resultat
 
@@ -323,7 +420,7 @@ Den gemensamma HTML-filen ska nu innehålla:
 - Ett main-element med underrubrik, paragraf och punktlista.
 - En footer med gruppmedlemmarnas namn och copyrighttext.
 
-Trots att ni har arbetat parallellt i samma HTML-fil bör ni denna gång inte ha fått några merge-konflikter.
+Trots att ni har arbetat parallellt i samma HTML-fil bör ni denna gång inte ha fått några merge-konflikter, eftersom Git normalt kan kombinera ändringar som inte överlappar. Om en konflikt ändå uppstår, undersök varför och lös den tillsammans.
 
 ---
 
@@ -331,14 +428,19 @@ Trots att ni har arbetat parallellt i samma HTML-fil bör ni denna gång inte ha
 
 Nu när samtliga tre etapper är genomförda är det dags att föra över ert färdiga arbete till `main`.
 
-1. Välj ut en person i gruppen som skapar en pull request från `dev` till `main`.
+**På GitHub:**
+
+1. Välj ut en person i gruppen som skapar en pull request från `dev` till `main`. Välj `main` som base och `dev` som compare.
 2. Låt övriga gruppmedlemmar granska och godkänna pull requesten.
-3. Merga pull requesten till `main`.
-4. Samtliga gruppmedlemmar växlar till `main` och hämtar den senaste versionen av projektet.
+3. Merga pull requesten till `main` med **Create a merge commit**. Radera inte `dev`.
+
+**Lokalt:**
+
+Samtliga gruppmedlemmar växlar till `main` och hämtar den senaste versionen av projektet.
 
 ```bash
-git checkout main
-git pull origin main
+git switch main
+git pull
 ```
 
 Kontrollera att samtliga förändringar finns på `main`.
